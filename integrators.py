@@ -62,8 +62,11 @@ class VelocityVerletIntegrator(Integrator):
     """
 
     def __init__(self, dt: float):
-        # TODO: Add dt as an attribute
-        self.dt = dt
+        self._dt = dt
+
+    @property
+    def dt(self):
+        return self._dt
 
     def step(self, system: System, state: State) -> State:
         """
