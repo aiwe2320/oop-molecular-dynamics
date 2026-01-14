@@ -63,12 +63,14 @@ class VelocityVerletIntegrator(Integrator):
 
     def __init__(self, dt: float):
         # TODO: Add dt as an attribute
+        self.dt = dt
 
     def step(self, system: System, state: State) -> State:
         """
         Take an MD step. Update the state.
         """
         # TODO: Implemement how we update the state
+        
 
 
 class LangevinIntegratorBase(Integrator):
