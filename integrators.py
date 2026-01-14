@@ -72,9 +72,24 @@ class VelocityVerletIntegrator(Integrator):
         """
         Take an MD step. Update the state.
         """
-        # TODO: Implemement how we update the state
-        
+        # Step 1: Calculate velocities over half dt
+        forces = system.forcefield.compute_forces(state.positions)
+        half_dt_velocities = state.velocities + 0.5 * forces * system.inv_masses[:, np.newaxis] * self.dt
 
+        # Step 2: Update positions
+        new_positions = state.positions + half_dt_velocities * self.dt
+
+        # Step 3: Calculate full dt acceleration
+        full_dt_forces = system.forcefield.compute_forces(new_positions)
+        full_dt_acceleration = full_dt_forces * system.inv_masses[:, np.newaxis]
+
+        # Step 4: Calculate new velocities using full dt acceleration
+        new_velocities = half_dt_velocities + 0.5 * full_dt_acceleration * self.dt
+
+        # Create new state
+        new_state = State(positions=new_positions, velocities=new_velocities)
+
+        return new_state
 
 class LangevinIntegratorBase(Integrator):
     """Base class for Langevin integrators
